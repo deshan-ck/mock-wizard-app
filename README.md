@@ -1,50 +1,136 @@
-# Welcome to your Expo app 👋
+# Wizard App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A multi-step wizard app built with Expo and React Native for collecting observation data with images.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **Language Selection**: Support for English, Sinhala, and Tamil with dynamic language switching
+- **Step-by-Step Image Upload**: Upload up to 3 images with an intuitive gallery picker
+- **Observation Details Form**: Collect location, description, date, and labels
+- **Showcase Preview**: Swipeable image carousel with pagination
+- **Edit Capability**: Navigate back to any step to modify data
+- **Persistent State**: Global state management using React Context API
+- **Interactive Dropdowns**: Language selection available on every screen
 
-   ```bash
-   npm install
-   ```
+## Tech Stack
 
-2. Start the app
+- **Expo SDK 54**: React Native framework for cross-platform development
+- **React Navigation 7**: Native stack navigation for smooth screen transitions
+- **React Context API**: Global state management for wizard flow
+- **expo-image-picker**: Image selection from device gallery
+- **@react-native-community/datetimepicker**: Date selection component
 
-   ```bash
-   npx expo start
-   ```
+## Project Structure
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+wizard-app/
+├── src/
+│   ├── components/        # Reusable UI components
+│   │   ├── ImagePickerBox.js
+│   │   └── ButtonPrimary.js
+│   ├── context/          # Global state management
+│   │   └── WizardContext.js
+│   ├── navigation/       # Navigation configuration
+│   │   └── AppNavigator.js
+│   ├── screens/          # App screens
+│   │   ├── SplashScreen.js
+│   │   ├── LanguageScreen.js
+│   │   ├── AddImage1.js
+│   │   ├── AddImage2.js
+│   │   ├── AddImage3.js
+│   │   ├── ObservationDetails.js
+│   │   ├── Showcase.js
+│   │   └── HomeScreen.js
+│   └── utils/            # Utility functions
+│       └── translations.js
+├── App.js               # Root component
+└── package.json         # Dependencies
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Installation
 
-## Learn more
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd wizard-app
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+2. Install dependencies:
+```bash
+npm install
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+3. Start the development server:
+```bash
+npx expo start
+```
 
-## Join the community
+4. Run on your device:
+   - Scan the QR code with Expo Go (Android) or Camera app (iOS)
+   - Or press `a` for Android emulator / `i` for iOS simulator
 
-Join our community of developers creating universal apps.
+## Screen Flow
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+1. **Splash Screen** → Auto-navigates to Language Selection after 1.5s
+2. **Language Screen** → Select preferred language (English/Sinhala/Tamil)
+3. **Add Image 1** → Upload first image from gallery
+4. **Add Image 2** → Upload second image (optional)
+5. **Add Image 3** → Upload third image (optional)
+6. **Observation Details** → Enter location, description, date, and labels
+7. **Showcase** → Preview all images with swipeable carousel
+8. **Home** → Final screen with edit option
+
+## Features in Detail
+
+### Multi-Language Support
+- Three languages: English, සිංහල (Sinhala), தமிழ் (Tamil)
+- Language dropdown accessible from top-right corner on all screens
+- Instant UI updates when language is changed
+
+### Image Upload
+- Custom image picker component with gallery icon
+- Support for up to 3 images
+- Previous/Next navigation between image screens
+- Gray placeholder with mountain icon when no image selected
+
+### Observation Form
+- Location text input
+- Multi-line description textarea
+- Date picker with native calendar
+- Five customizable label tags
+
+### Image Showcase
+- Horizontal swipeable carousel
+- Pagination dots indicating current image
+- Dynamic button labels (NEXT/FINISH based on position)
+- Smooth snap-to-image scrolling
+
+## Dependencies
+
+```json
+{
+  "expo": "~54.0.28",
+  "react": "18.3.1",
+  "react-native": "0.76.5",
+  "@react-navigation/native": "^7.0.15",
+  "@react-navigation/native-stack": "^7.1.10",
+  "expo-image-picker": "~17.0.10",
+  "@react-native-community/datetimepicker": "8.4.4"
+}
+```
+
+## Development
+
+- Built as part of an internship assignment
+- Follows Expo and React Native best practices
+- Uses functional components with Hooks
+- Implements Context API for state management
+- Responsive design with dynamic dimensions
+
+## License
+
+MIT
+
+## Author
+
+Developed as an internship project assignment
